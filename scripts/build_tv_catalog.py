@@ -234,11 +234,27 @@ def main():
                 nm = clean_source_name(vs.get("name"), u)
                 rec["s"].append([nm, grp, u])
 
+    xmas_title_re = re.compile(
+        r"(колед|рождеств|дядо\s+коледа|бъдни\s+вечер|сам\s+вкъщи|гринч|скрудж|лешникотрошачк|полярният\s+експрес|"
+        r"christmas|x-?mas|santa\s+claus|santa's|\bsanta\b|grinch|home\s+alone|polar\s+express|scrooge|nutcracker|"
+        r"krampus|mistletoe|jingle|rudolph|reindeer|\belf\b|noel|holidate|the\s+holiday|klaus|a\s+boy\s+called\s+christmas|"
+        r"miracle\s+on\s+34th|frosty\s+the|jack\s+frost|bad\s+santa|arthur\s+christmas)",
+        re.I,
+    )
+    xmas_overview_re = re.compile(
+        r"(коледа|коледн|дядо\s+коледа|бъдни\s+вечер|рождество\s+христово|северния[т]?\s+полюс|"
+        r"christmas|santa\s+claus|christmas\s+eve|north\s+pole)",
+        re.I,
+    )
+
     result = []
     for rec in merged.values():
         rec.pop("_urls", None)
         if not rec["s"] or not rec["p"]:
             continue
+        title_blob = f"{rec.get('t', '')} {rec.get('ot', '')}"
+        if (xmas_title_re.search(title_blob) or xmas_overview_re.search(rec.get("o", ""))) and "Коледни" not in rec["g"]:
+            rec["g"].append("Коледни")
         # Sort sources: BG audio first, then best native-playable hosts
         rec["s"].sort(key=lambda x: (0 if x[1] == "bg" else 1, host_priority(x[2])))
         # Cap to top 8 sources per movie to keep payload super lean

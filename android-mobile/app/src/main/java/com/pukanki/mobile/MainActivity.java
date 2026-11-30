@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int PAGE_SIZE = 30;
 
     private static final String[] GENRES = new String[]{
-        "Екшън", "Комедия", "Анимация", "Трилър", "Фантастика",
+        "Коледни", "Екшън", "Комедия", "Анимация", "Трилър", "Фантастика",
         "Драма", "Ужаси", "Приключенски", "Фентъзи", "Криминален",
         "Семеен", "Романтичен", "Мистерия", "Военен", "Исторически",
         "Документален", "Музикален"
@@ -667,7 +667,7 @@ public class MainActivity extends AppCompatActivity {
                 } else {
                     adapter.appendItems(result.items);
                 }
-                statusText.setText(totalCount + " заглавия • v1.4.1");
+                statusText.setText(totalCount + " заглавия • v1.4.2");
             }
 
             @Override

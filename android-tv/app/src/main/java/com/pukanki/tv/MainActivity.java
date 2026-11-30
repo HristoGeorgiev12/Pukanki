@@ -37,8 +37,8 @@ public class MainActivity extends AppCompatActivity {
     private static final int PAGE_SIZE = 30;
 
     private static final String[] GENRES = new String[]{
-        "Екшън", "Комедия", "Анимация", "Трилър", "Фантастика", "Драма", "Ужаси", "Приключенски",
-        "Фентъзи", "Криминален", "Семеен", "Романтичен", "Мистерия", "Военен", "Исторически", "Документален"
+        "Коледни", "Екшън", "Комедия", "Анимация", "Трилър", "Фантастика", "Драма", "Ужаси",
+        "Приключенски", "Фентъзи", "Криминален", "Семеен", "Романтичен", "Мистерия", "Военен", "Исторически"
     };
 
     private static final String[] SORT_LABELS = new String[]{
@@ -847,7 +847,7 @@ public class MainActivity extends AppCompatActivity {
                 } else {
                     adapter.appendItems(result.items);
                 }
-                statusText.setText(totalCount + " заглавия\nv2.4.1");
+                statusText.setText(totalCount + " заглавия\nv2.4.2");
             }
 
             @Override
