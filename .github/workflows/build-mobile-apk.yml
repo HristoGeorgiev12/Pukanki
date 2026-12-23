@@ -64,23 +64,24 @@ jobs:
       - name: Copy & Prepare Mobile APK
         run: |
           mkdir -p output-mobile
-          find android-mobile/app/build/outputs/apk -name "*.apk" -exec cp {} output-mobile/Pukanki-Mobile-v1.4.2.apk \;
+          find android-mobile/app/build/outputs/apk -name "*.apk" -exec cp {} output-mobile/Pukanki-Mobile-v1.4.3.apk \;
           ls -lh output-mobile/
 
       - name: Upload Mobile APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Pukanki-Mobile-v1.4.2-APK
-          path: output-mobile/Pukanki-Mobile-v1.4.2.apk
+          name: Pukanki-Mobile-v1.4.3-APK
+          path: output-mobile/Pukanki-Mobile-v1.4.3.apk
 
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: mobile-v1.4.2
-          name: Pukanki Mobile v1.4.2 (Christmas Movies Filter — 310 Titles)
+          tag_name: mobile-v1.4.3
+          name: Pukanki Mobile v1.4.3 (Instant OK.ru HLS + Auto-Skip 404 Players)
           body: |
-            ### 🎄 Пуканки Mobile v1.4.2
+            ### 🍿 Пуканки Mobile v1.4.3
 
-            - Добавен нов филтър **Коледни** (310 коледни филма, 212 с БГ Аудио) най-отпред във „Филтри“.
-          files: output-mobile/Pukanki-Mobile-v1.4.2.apk
+            - Директно извличане на чист HLS поток от **OK.ru** за под 1 секунда.
+            - Моментално прескачане на неработещи 404 линкове към следващия работещ плеър.
+          files: output-mobile/Pukanki-Mobile-v1.4.3.apk

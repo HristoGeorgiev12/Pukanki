@@ -64,25 +64,26 @@ jobs:
       - name: Copy & Prepare APK
         run: |
           mkdir -p output
-          find android-tv/app/build/outputs/apk -name "*.apk" -exec cp {} output/Pukanki-TV-v2.4.2.apk \;
+          find android-tv/app/build/outputs/apk -name "*.apk" -exec cp {} output/Pukanki-TV-v2.4.3.apk \;
           ls -lh output/
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Pukanki-TV-v2.4.2-APK
-          path: output/Pukanki-TV-v2.4.2.apk
+          name: Pukanki-TV-v2.4.3-APK
+          path: output/Pukanki-TV-v2.4.3.apk
 
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: tv-v2.4.2
-          name: Pukanki TV v2.4.2 (Christmas Movies Filter — 310 Titles)
+          tag_name: tv-v2.4.3
+          name: Pukanki TV v2.4.3 (Instant OK.ru HLS + Auto-Skip 404 Players)
           body: |
-            ### 🎄 Пуканки TV v2.4.2
+            ### 🍿 Пуканки TV v2.4.3
             
-            - Добавен нов филтър **Коледни** (310 коледни филма, 212 с БГ Аудио) най-отпред във „Филтри“.
-          files: output/Pukanki-TV-v2.4.2.apk
+            - Директно извличане на чист HLS поток от **OK.ru** за под 1 секунда.
+            - Моментално прескачане на неработещи 404 линкове (напр. изтрити VOE) към следващия работещ плеър.
+          files: output/Pukanki-TV-v2.4.3.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

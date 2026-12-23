@@ -667,7 +667,7 @@ public class MainActivity extends AppCompatActivity {
                 } else {
                     adapter.appendItems(result.items);
                 }
-                statusText.setText(totalCount + " заглавия • v1.4.2");
+                statusText.setText(totalCount + " заглавия • v1.4.3");
             }
 
             @Override

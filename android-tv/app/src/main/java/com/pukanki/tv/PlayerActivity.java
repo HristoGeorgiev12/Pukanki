@@ -215,6 +215,21 @@ public class PlayerActivity extends AppCompatActivity {
             }
 
             @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
+                super.onReceivedHttpError(view, request, errorResponse);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && request != null && request.isForMainFrame()
+                    && errorResponse != null && errorResponse.getStatusCode() >= 400
+                    && !streamCaptured && !isWebFallbackMode && sources != null && sources.size() > 1) {
+                    final int token = attemptToken;
+                    handler.post(() -> {
+                        if (token == attemptToken && !streamCaptured && !isFinishing()) {
+                            switchToNextSource();
+                        }
+                    });
+                }
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 if (streamCaptured || isWebFallbackMode) return;
@@ -278,6 +293,18 @@ public class PlayerActivity extends AppCompatActivity {
             + "      }"
             + "      if (p.play) p.play(true);"
             + "    }"
+            + "  }"
+            + "  var optEl = document.querySelector('[data-options]');"
+            + "  if (optEl) {"
+            + "    try {"
+            + "      var o = JSON.parse(optEl.getAttribute('data-options') || '{}');"
+            + "      var metaStr = o && o.flashvars && o.flashvars.metadata;"
+            + "      if (metaStr) {"
+            + "        var meta = JSON.parse(metaStr);"
+            + "        if (meta && meta.hlsManifestUrl && meta.hlsManifestUrl.indexOf('http') === 0) return meta.hlsManifestUrl;"
+            + "        if (meta && meta.ondemandHls && meta.ondemandHls.indexOf('http') === 0) return meta.ondemandHls;"
+            + "      }"
+            + "    } catch(e2){}"
             + "  }"
             + "  var v = document.querySelector('video');"
             + "  if (v && v.src && v.src.indexOf('http') === 0 && v.src.indexOf('blob:') !== 0) return v.src;"
